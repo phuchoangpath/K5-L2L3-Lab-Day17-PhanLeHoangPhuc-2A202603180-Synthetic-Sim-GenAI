@@ -1,7 +1,7 @@
 # Ảnh sinh bằng AI
 
 - **Model / công cụ:** Kết hợp 2 mô hình để so sánh và bổ sung chất lượng:
-  1. **Stable Diffusion v1.5** (`stable-diffusion-v1-5/stable-diffusion-v1-5`, giấy phép CreativeML OpenRAIL-M): chạy bằng `diffusers` trên Kaggle Notebook (GPU T4), kích thước 768×432, 30 bước, `guidance_scale = 7.5`, seed cố định từ 1729.
+  1. **Stable Diffusion v1.5** (`stable-diffusion-v1-5/stable-diffusion-v1-5`, giấy phép CreativeML OpenRAIL-M): chạy bằng `diffusers` trên Google Colab (GPU L4), kích thước 768×432, 30 bước, `guidance_scale = 7.5`, seed cố định từ 1729.
   2. **Gemini 3.1 Flash Image** (công cụ tạo ảnh tích hợp): sinh bổ sung các ảnh dashcam tỉ lệ 16:9 rồi resize về 960×540 (khớp kích thước lô CARLA) để thay thế các ảnh SD 1.5 bị thiếu đối tượng, nhòe hoặc lệch góc nhìn.
 
 - **Prompt (ghi các prompt đã dùng):**
@@ -19,9 +19,9 @@
   - **G4 (4 ảnh):** `g4_01`, `g4_02`, `g4_03` (Gemini — 2 sương mù + 1 ngược sáng) + `g4_04` (SD 1.5 — xe khách màu cam trong sương mù).
   - **G5 (4 ảnh):** `g5_01`, `g5_02`, `g5_03`, `g5_04` (100% Gemini).
 
-- **So sánh ảnh sinh bằng Stable Diffusion v1.5 (Colab/Kaggle) và Gemini 3.1 Flash Image:**
+- **So sánh ảnh sinh bằng Stable Diffusion v1.5 (Colab L4) và Gemini 3.1 Flash Image:**
 
-| Tiêu chí | Stable Diffusion v1.5 (Kaggle T4) | Gemini 3.1 Flash Image |
+| Tiêu chí | Stable Diffusion v1.5 (Colab L4) | Gemini 3.1 Flash Image |
 |---|---|---|
 | **Độ bám kịch bản & đủ đối tượng** | Hay bỏ sót chi tiết khi prompt dài (G2 đêm mưa không có người qua đường; G4 sương mù phần lớn ra đường trống; G1 vài ảnh thiếu xe buýt). | Bám sát kịch bản rất tốt: G2 có đủ người mặc áo mưa/cầm ô băng qua vạch kẻ đường, G4 có xe khách + ô tô bật đèn hậu và người đi bộ bên lề. |
 | **Góc nhìn dashcam** | Không ổn định: một số ảnh G5 ra góc từ cầu vượt nhìn xuống, ảnh G2 có tấm chụp sát vũng nước mặt đất. | Đúng góc nhìn ngang tầm mắt từ kính lái ô tô (có cả nắp capo/cần gạt mưa tự nhiên). |
